@@ -1,0 +1,222 @@
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 20px;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 30px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    color: #004d99;
+    font-size: 24px;
+    border-bottom: 2px solid #004d99;
+    padding-bottom: 10px;
+    display: inline-block;
+}
+
+.onay-formatu {
+    font-style: italic;
+    color: #555;
+    margin-top: 5px;
+}
+
+h2 {
+    color: #004d99;
+    border-left: 5px solid #ffcc00;
+    padding-left: 10px;
+    margin-top: 40px;
+    margin-bottom: 20px;
+}
+
+h3 {
+    color: #333;
+    font-size: 18px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.taraf-bilgi {
+    border: 1px solid #ccc;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+}
+
+.isci-bilgi form {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.isci-bilgi label {
+    font-weight: bold;
+    align-self: center;
+}
+
+.isci-bilgi input[type="text"] {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.isci-anma {
+    font-style: italic;
+    text-align: right;
+    margin-top: 10px;
+    color: #555;
+}
+
+.madde {
+    border: 1px solid #eee;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    background-color: #fafafa;
+}
+
+.madde h3 {
+    margin-top: 0;
+    color: #cc0000;
+}
+
+.madde ul {
+    list-style-type: disc;
+    margin-left: 20px;
+    padding-left: 0;
+}
+
+.onay-btn {
+    background-color: #008cba;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+    float: right;
+    margin-top: 10px;
+}
+
+.onay-btn:hover {
+    background-color: #005f79;
+}
+
+.onay-btn.onaylandi {
+    background-color: #4CAF50;
+    cursor: default;
+}
+
+.onay-btn.onaylandi:hover {
+    background-color: #4CAF50;
+}
+
+.onay-durumu {
+    font-weight: bold;
+    color: #4CAF50;
+    float: right;
+    margin-top: 10px;
+    padding: 10px 20px;
+    display: none; /* Başlangıçta gizli */
+}
+
+.imza-alani {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 2px dashed #ccc;
+}
+
+.imza-satiri {
+    display: flex;
+    justify-content: space-between;
+}
+
+.imza-kutusu {
+    width: 45%;
+    text-align: center;
+}
+
+.imza-yeri {
+    border-bottom: 1px solid #333;
+    height: 50px;
+    margin-top: 10px;
+    line-height: 50px;
+    font-weight: bold;
+}
+
+.imza-kutusu p {
+    margin-bottom: 5px;
+}
+
+.actions {
+    text-align: center;
+    margin-top: 30px;
+}
+
+#pdf-indir-btn {
+    background-color: #f44336;
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+#pdf-indir-btn:hover:not(:disabled) {
+    background-color: #d32f2f;
+}
+
+#pdf-indir-btn:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+.hata-mesaji {
+    color: #f44336;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+/* PDF çıktısında görünmemesi gereken öğeler */
+@media print {
+    .onay-btn, #pdf-indir-btn, .actions, .isci-bilgi form {
+        display: none !important;
+    }
+    .container {
+        box-shadow: none;
+        padding: 0;
+    }
+    .isci-bilgi {
+        border: none;
+    }
+    .madde {
+        border: none;
+        background-color: #fff;
+    }
+    .isci-bilgi h3 {
+        border-bottom: 2px solid #ccc;
+        padding-bottom: 5px;
+        margin-bottom: 10px;
+    }
+}
+
