@@ -4,9 +4,12 @@ const pdfIndirBtn = document.getElementById('pdf-indir-btn');
 const isciForm = document.getElementById('isci-form');
 const hataMesaji = document.getElementById('hata-mesaji');
 const isciImzaYeri = document.getElementById('isci-imza-yeri');
+const tarihInput = document.getElementById('tarih');
 const adSoyadInput = document.getElementById('adSoyad');
 const tcKimlikInput = document.getElementById('tcKimlik');
 const adresInput = document.getElementById('adres');
+const madde1TarihSpan = document.getElementById('madde1-tarih');
+const madde11TarihSpan = document.getElementById('madde11-tarih');
 
 // Onay durumunu tutacak nesne
 const onayDurumu = {};
@@ -37,12 +40,25 @@ onayButtons.forEach(button => {
 });
 
 // Form alanlarındaki değişiklikleri izle
-isciForm.addEventListener('input', checkFormValidity);
+isciForm.addEventListener('input', function() {
+    // Tarih alanını Madde 1 ve Madde 11'e yansıt
+    if (tarihInput.value) {
+        const date = new Date(tarihInput.value);
+        const formattedDate = date.toLocaleDateString('tr-TR');
+        madde1TarihSpan.textContent = formattedDate;
+        madde11TarihSpan.textContent = formattedDate;
+    } else {
+        madde1TarihSpan.textContent = '…/…/……';
+        madde11TarihSpan.textContent = '…../…../……';
+    }
+    checkFormValidity();
+});
 
 // Formun geçerliliğini kontrol eden fonksiyon
 function checkFormValidity() {
     // 1. Tüm alanlar doldurulmuş mu?
-    const isciBilgileriDolu = adSoyadInput.value.trim() !== '' && 
+    const isciBilgileriDolu = tarihInput.value.trim() !== '' &&
+                             adSoyadInput.value.trim() !== '' && 
                              tcKimlikInput.value.trim() !== '' && 
                              adresInput.value.trim() !== '' &&
                              tcKimlikInput.checkValidity(); // TC Kimlik No format kontrolü
@@ -58,8 +74,7 @@ function checkFormValidity() {
         isciImzaYeri.textContent = adSoyadInput.value.trim() + ' (Okudum, anladım. Onaylıyorum)';
     } else {
         pdfIndirBtn.disabled = true;
-        // Hata mesajını sadece PDF indirme butonu tıklandığında gösterelim, sürekli göstermek kullanıcıyı rahatsız edebilir.
-        // Ancak ben burada kontrolü sürekli yapıyorum.
+        isciImzaYeri.textContent = '';
     }
 }
 
@@ -77,9 +92,11 @@ pdfIndirBtn.addEventListener('click', function() {
     this.disabled = true;
 
     // İşçi bilgilerini formdan alıp sözleşme içine yerleştirme (PDF için)
+    const tarih = tarihInput.value;
     const adSoyad = adSoyadInput.value.trim();
     const tcKimlik = tcKimlikInput.value.trim();
     const adres = adresInput.value.trim();
+    const formattedDate = new Date(tarih).toLocaleDateString('tr-TR');
 
     // PDF'e dahil edilecek HTML içeriğini hazırlama
     const pdfContent = document.querySelector('.container').cloneNode(true);
@@ -89,6 +106,7 @@ pdfIndirBtn.addEventListener('click', function() {
     if (isciBilgiDiv) {
         let isciHTML = `
             <h3>İŞÇİ</h3>
+            <p><strong>Sözleşme Tarihi:</strong> ${formattedDate}</p>
             <p><strong>Adı Soyadı:</strong> ${adSoyad}</p>
             <p><strong>T.C. Kimlik No:</strong> ${tcKimlik}</p>
             <p><strong>Adresi:</strong> ${adres}</p>
@@ -102,12 +120,17 @@ pdfIndirBtn.addEventListener('click', function() {
         isciBilgiDiv.insertAdjacentHTML('afterbegin', isciHTML);
     }
     
+    // Tarih alanlarını güncelle
+    const madde1Tarih = pdfContent.querySelector('#madde1-tarih');
+    if (madde1Tarih) madde1Tarih.textContent = formattedDate;
+    const madde11Tarih = pdfContent.querySelector('#madde11-tarih');
+    if (madde11Tarih) madde11Tarih.textContent = formattedDate;
+
     // Onay butonlarını kaldır ve onay metnini ekle (PDF çıktısında CSS ile gizlendiği için bu adım opsiyonel, ancak daha temiz bir çıktı için yapalım)
     pdfContent.querySelectorAll('.madde').forEach(maddeDiv => {
         const onayBtn = maddeDiv.querySelector('.onay-btn');
         if (onayBtn) {
             onayBtn.remove();
-            // Onay durumunu gösteren metni ekleyebiliriz, ancak imza alanında belirtildiği için gerek yok.
         }
     });
 

@@ -25,6 +25,9 @@
             <div class="taraf-bilgi isci-bilgi">
                 <h3>İŞÇİ (Doldurulması Gereken Bilgiler)</h3>
                 <form id="isci-form">
+                    <label for="tarih">Sözleşme Tarihi:</label>
+                    <input type="date" id="tarih" name="tarih" required>
+
                     <label for="adSoyad">Adı Soyadı:</label>
                     <input type="text" id="adSoyad" name="adSoyad" required>
                     
@@ -49,7 +52,7 @@
             <!-- Madde 1 -->
             <div class="madde" data-madde="1">
                 <h3>Madde 1</h3>
-                <p>…/…/…… tarihinde İŞVEREN’in BURAY DEMİRYOLU İNŞAAT A.Ş. işyerinde çalışmaya başlayan İŞÇİ; SGK, Maliye ve diğer kamu kurum/kuruluşlarınca talep edilen belgelerde yer alan bilgilerin doldurulması amacıyla kimlik kartında yer alan verilerini kendi özgür iradesi ve açık rızasıyla İŞVEREN’e vermiştir.</p>
+                <p><span id="madde1-tarih">…/…/……</span> tarihinde İŞVEREN’in BURAY DEMİRYOLU İNŞAAT A.Ş. işyerinde çalışmaya başlayan İŞÇİ; SGK, Maliye ve diğer kamu kurum/kuruluşlarınca talep edilen belgelerde yer alan bilgilerin doldurulması amacıyla kimlik kartında yer alan verilerini kendi özgür iradesi ve açık rızasıyla İŞVEREN’e vermiştir.</p>
                 <button class="onay-btn" data-madde="1">ONAYLIYORUM</button>
             </div>
 
@@ -156,7 +159,7 @@
             <!-- Madde 11 -->
             <div class="madde" data-madde="11">
                 <h3>Madde 11</h3>
-                <p>İşbu sözleşme …../…../…… tarihinde imza altına alınmış olup 11 (on bir) maddeden oluşmaktadır.</p>
+                <p>İşbu sözleşme <span id="madde11-tarih">…../…../……</span> tarihinde imza altına alınmış olup 11 (on bir) maddeden oluşmaktadır.</p>
                 <p class="imza-metni">“İşbu sözleşmede geçen kişisel verilerimi, işlenmek üzere kendi özgür irademle ve açık rızamla verdiğimi kabul ederim.”</p>
                 <button class="onay-btn" data-madde="11">ONAYLIYORUM</button>
             </div>
